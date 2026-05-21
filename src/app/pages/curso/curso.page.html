@@ -1,0 +1,53 @@
+<ion-header translucent="true">
+  <ion-toolbar color="primary">
+    <ion-title>📚 Registro de Curso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding fondo">
+
+  <div class="card">
+
+    <h2 class="titulo">Formulario de Registro</h2>
+    <p class="subtitulo">Completa todos los campos</p>
+
+    <form [formGroup]="cursoForm" (ngSubmit)="guardar()">
+
+      <ion-item class="campo">
+        <ion-label position="floating">Nombre del curso</ion-label>
+        <ion-input formControlName="nombre"></ion-input>
+      </ion-item>
+      <small *ngIf="cursoForm.get('nombre')?.touched && cursoForm.get('nombre')?.invalid" class="error">
+        Mínimo 5 caracteres
+      </small>
+
+      <ion-item class="campo">
+        <ion-label position="floating">Instructor</ion-label>
+        <ion-input formControlName="instructor"></ion-input>
+      </ion-item>
+
+      <ion-item class="campo">
+        <ion-label position="floating">Duración (horas)</ion-label>
+        <ion-input type="number" formControlName="duracion"></ion-input>
+      </ion-item>
+      <small *ngIf="cursoForm.get('duracion')?.errors?.['min']" class="error">
+        Debe ser mayor a 5 horas
+      </small>
+
+      <ion-item class="campo">
+        <ion-label position="floating">Cupos disponibles</ion-label>
+        <ion-input type="number" formControlName="cupos"></ion-input>
+      </ion-item>
+      <small *ngIf="cursoForm.get('cupos')?.errors?.['min']" class="error">
+        Debe ser número positivo
+      </small>
+
+      <ion-button expand="block" type="submit" [disabled]="cursoForm.invalid" class="btn">
+        Guardar Curso
+      </ion-button>
+
+    </form>
+
+  </div>
+
+</ion-content>
